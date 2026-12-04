@@ -81,20 +81,6 @@ public static class Pictures {
         }
     }
     // The tray icon: a yellow carpenter's ruler with tick marks.
-    public static Icon TrayIcon() {
-        using (Bitmap b = new Bitmap(32, 32)) {
-            using (Graphics g = Graphics.FromImage(b)) {
-                g.Clear(Color.Transparent); g.SmoothingMode = SmoothingMode.AntiAlias;
-                g.TranslateTransform(16, 16); g.RotateTransform(-35);
-                using (SolidBrush y = new SolidBrush(Color.FromArgb(240, 196, 40))) g.FillRectangle(y, -16, -6, 32, 12);
-                using (Pen k = new Pen(Color.FromArgb(60, 45, 10), 1.6f)) {
-                    g.DrawRectangle(k, -16, -6, 32, 12);
-                    for (int i = -12; i <= 12; i += 4) g.DrawLine(k, i, -6, i, i % 8 == 0 ? 1 : -2);
-                }
-            }
-            IntPtr h = b.GetHicon();
-            try { using (Icon i = Icon.FromHandle(h)) return (Icon)i.Clone(); } finally { DestroyIcon(h); }
-        }
-    }
+    public static Icon TrayIcon() { return OfficeIcon.Tray(false, null); }
     [DllImport("user32.dll")] static extern bool DestroyIcon(IntPtr h);
 }

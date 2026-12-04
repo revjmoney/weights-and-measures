@@ -147,7 +147,7 @@ static class Program {
     [STAThread]
     static void Main(string[] args) {
         try { if (!SetProcessDpiAwarenessContext((IntPtr)(-4))) SetProcessDPIAware(); } catch (Exception) { try { SetProcessDPIAware(); } catch (Exception) { } }
-        Application.EnableVisualStyles();
+        Application.EnableVisualStyles(); OfficeIcon.UseForWindows();
         // Installed before any window exists: any fault anywhere takes the sheet down at once.
         Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
         Application.ThreadException += delegate { Crash(); };
